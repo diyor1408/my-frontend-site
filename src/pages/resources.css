@@ -1,0 +1,117 @@
+.resources-wrapper {
+    padding-top: 120px;
+    padding-bottom: 60px;
+    background: #f8f9fa;
+    min-height: 100vh;
+}
+
+.res-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.modules-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.mod-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.mod-card:hover { transform: translateY(-10px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+
+.mod-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    border-radius: 18px;
+    color: white;
+}
+
+.back-btn {
+    padding: 10px 20px;
+    background: #e9ecef;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.temp-box {
+    text-align: center;
+    padding: 100px;
+    background: white;
+    border-radius: 20px;
+    font-style: italic;
+    color: #888;
+}
+
+/* Kalkulyator ichki stillari */
+.calc-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.input-row input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.main-btn {
+    width: 100%;
+    padding: 12px;
+    background: #0084ff;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.organ-image-box {
+    width: 100%;
+    height: 180px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #eee;
+}
+
+.organ-detail-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Rasmni buzmasdan sig'diradi */
+    transition: transform 0.3s ease;
+}
+
+.organ-detail-img:hover {
+    transform: scale(1.1);
+}

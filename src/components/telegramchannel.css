@@ -1,0 +1,102 @@
+.telegram-card {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    background-color: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #e0e0e0;
+    margin: 20px 0;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.telegram-card:hover {
+    transform: translateY(-5px);
+}
+
+.telegram-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.telegram-icon-box {
+    background-color: #e3f2fd;
+    padding: 12px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.telegram-info h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: #1a1a1a;
+}
+
+.telegram-info p {
+    margin: 4px 0 0 0;
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.telegram-stats {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 24px;
+    padding: 12px 0;
+    border-top: 1px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: #0088cc;
+    font-weight: 600;
+}
+
+.telegram-btn {
+    display: inline-flex;
+    /* 'flex' o'rniga 'inline-flex' qilamiz */
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: #0088cc;
+    color: white;
+    padding: 12px 24px;
+    /* O'lchamini biroz ixchamlashtiramiz */
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+
+    /* Cho'zilib ketmasligi uchun mana bu qatorlar muhim: */
+    width: fit-content;
+    align-self: flex-start;
+    /* Agar ota-onasi flex bo'lsa, chapga tortadi */
+}
+
+.telegram-btn:hover {
+    background-color: #0077b5;
+    box-shadow: 0 4px 15px rgba(0, 136, 204, 0.3);
+}
+
+/* Kichik ekranlar uchun (Mobile) */
+@media (max-width: 600px) {
+    .telegram-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .telegram-stats {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

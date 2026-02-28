@@ -1,0 +1,346 @@
+/* 1. Umumiy Layout */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f8f9fa; /* Biroq yumshoqroq fon */
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* 2. Sidebar - Zamonaviy Bordoviy urg'u */
+.admin-sidebar {
+    width: 280px;
+    background-color: #ffffff;
+    color: #333;
+    padding: 30px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.04);
+    border-right: 1px solid #edf2f7;
+    z-index: 1000;
+}
+
+.admin-sidebar h3 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #800020;
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-bottom: 2px solid #800020;
+    padding-bottom: 10px;
+    margin-right: 15px;
+    margin-left: 15px;
+}
+
+.admin-sidebar button {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    text-align: left;
+    padding: 14px 20px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.admin-sidebar button:hover {
+    background-color: #fff1f2;
+    color: #800020;
+    transform: translateX(5px);
+}
+
+/* Aktiv tugma stili */
+.active-btn {
+    background-color: #800020 !important;
+    color: #ffffff !important;
+    box-shadow: 0 10px 15px -3px rgba(128, 0, 32, 0.25);
+}
+
+/* 3. Asosiy Kontent Maydoni */
+.admin-main-content {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+.admin-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.admin-title {
+    color: #1e293b;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 35px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-title::before {
+    content: '';
+    width: 6px;
+    height: 35px;
+    background: #800020;
+    border-radius: 10px;
+}
+
+/* 4. Jadval va Formaning umumiy ko'rinishi */
+.admin-table-wrapper, .article-form {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.02);
+    overflow: hidden;
+    padding: 30px;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.admin-table thead {
+    background-color: #f8fafc;
+}
+
+.admin-table th {
+    color: #475569;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    padding: 18px;
+    border-bottom: 2px solid #edf2f7;
+}
+
+.admin-table td {
+    padding: 16px;
+    color: #334155;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.95rem;
+}
+
+.admin-table tr:hover {
+    background-color: #fdf2f2;
+}
+
+/* 5. Forma Elementlari */
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: #334155;
+}
+
+.form-group input, 
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.2s;
+    background-color: #f8fafc;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    border-color: #800020;
+    background-color: #ffffff;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(128, 0, 32, 0.1);
+}
+
+/* Fayl yuklash maxsus stili */
+.form-group input[type="file"] {
+    background-color: #fff1f2;
+    border: 2px dashed #800020;
+    color: #800020;
+    padding: 20px;
+    text-align: center;
+}
+
+.btn-publish {
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+    transition: 0.3s;
+}
+
+.btn-publish:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(39, 174, 96, 0.4);
+}
+
+.btn-delete {
+    background-color: #fee2e2;
+    color: #ef4444;
+    border: 1px solid #fecaca;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-delete:hover {
+    background-color: #ef4444;
+    color: white;
+}
+
+/* Sidebar Video tugmasi uchun maxsus rang (Masalan, binafsha yoki qizil) */
+.admin-sidebar button.video-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.admin-sidebar button.video-btn:hover {
+    background-color: #ff4757; /* YouTube qizili */
+    color: rgb(96, 19, 19);
+}
+
+.admin-sidebar button.active-btn {
+    border-left: 5px solid #fff;
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Video darslar yuklash formasi dizayni */
+.video-upload-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.video-upload-card h2 {
+    color: #2f3542;
+    margin-bottom: 20px;
+    font-size: 24px;
+    border-bottom: 2px solid #f1f2f6;
+    padding-bottom: 10px;
+}
+
+.video-helper-text {
+    font-size: 13px;
+    color: #747d8c;
+    margin-top: -10px;
+    margin-bottom: 15px;
+}
+
+/* Inputlar uchun chiroyli effekt */
+.article-form input[type="text"]:focus {
+    border-color: #ff4757;
+    box-shadow: 0 0 8px rgba(255, 71, 87, 0.2);
+}
+
+.btn-video-publish {
+    background: linear-gradient(135deg, #ff4757, #e84118);
+    color: rgb(70, 6, 6);
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+    transition: transform 0.2s;
+}
+
+.btn-video-publish:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(232, 65, 24, 0.3);
+}
+
+/* Sidebar umumiy tugmalar uslubi */
+.admin-sidebar button {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border: none;
+    background: transparent;
+    color: rgb(102, 5, 5);
+    text-align: left;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+/* Video tugmasi uchun maxsus rang */
+.video-btn:hover {
+    background-color: rgba(255, 71, 87, 0.15); /* Yengil qizil */
+    color: #ff4757 !important;
+}
+
+/* Aktiv holatdagi tugma */
+.active-btn {
+    background-color: #ff4757 !important; /* Tanlanganda to'liq qizil */
+    color: rgb(94, 15, 15) !important;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(255, 71, 87, 0.4);
+}
+
+/* 6. MEDIA QUERIES */
+@media (max-width: 768px) {
+    .admin-sidebar {
+        width: 100%;
+        height: auto;
+        position: fixed;
+        bottom: 0;
+        top: auto;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 10px;
+        border-right: none;
+        border-top: 1px solid #eee;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .admin-sidebar h3 { display: none; }
+    
+    .admin-main-content {
+        padding: 20px;
+        margin-bottom: 80px; /* Sidebar uchun joy */
+    }
+
+    .admin-sidebar button {
+        flex-direction: column;
+        gap: 5px;
+        font-size: 0.75rem;
+        padding: 8px;
+        border-radius: 10px;
+    }
+}

@@ -1,0 +1,96 @@
+/* Articles.css */
+.articles-container {
+    padding: 40px 5%;
+    background-color: #f4f7f6;
+    min-height: 100vh;
+}
+
+.articles-grid {
+    display: grid;
+    /* Mana shu qator 4 ta ustun hosil qiladi */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 20px; /* Kartochkalar orasidagi masofa */
+    margin-top: 30px;
+}
+
+/* Planhetlar uchun (2 ta ustun) */
+@media (max-width: 1024px) {
+    .articles-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Telefonlar uchun (1 ta ustun) */
+@media (max-width: 600px) {
+    .articles-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.article-card {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e0e0e0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+.article-card:hover {
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transform: translateY(-5px);
+}
+
+.article-image-wrapper {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+}
+
+.article-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.article-body {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.article-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 10px 0;
+    line-height: 1.3;
+    height: 2.6em; /* Sarlavha 2 qator bo'lsa ham kartochka buzilmaydi */
+    overflow: hidden;
+}
+
+.article-content {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    margin-bottom: 15px;
+    height: 3em;
+    overflow: hidden;
+}
+
+.read-more-btn {
+    margin-top: auto; /* Tugmani har doim pastga suradi */
+    padding: 10px;
+    background-color: #800000;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.read-more-btn:hover {
+    background-color: #5a0000;
+}

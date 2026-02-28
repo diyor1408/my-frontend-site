@@ -1,0 +1,313 @@
+/* --- 1. ASOSIY STIL VA KONTEYNER --- */
+.contact-page-wrapper {
+    background: #f4f7f6;
+    min-height: 100vh;
+    padding: 100px 0 50px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.contact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.contact-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.contact-header h1 {
+    font-size: 36px;
+    color: #2c3e50;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.contact-header p {
+    color: #7f8c8d;
+    font-size: 16px;
+}
+
+/* --- 2. GRID STRUKTURASI --- */
+.contact-content-grid {
+    display: grid;
+    grid-template-columns: 380px 1fr; /* Chap taraf info, o'ng taraf chat */
+    gap: 30px;
+    align-items: start;
+}
+
+/* --- 3. CHAP TARAF: MA'LUMOTLAR PANELI --- */
+.contact-info-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-card {
+    background: white;
+    padding: 20px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+}
+
+.info-icon {
+    font-size: 24px;
+    background: #e3f2fd;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+}
+
+.info-texts h3 {
+    margin: 0;
+    font-size: 17px;
+    color: #34495e;
+}
+
+.info-texts p, .info-texts a {
+    margin: 0;
+    font-size: 14px;
+    color: #7f8c8d;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.info-texts a:hover {
+    color: #0084ff;
+}
+
+.direct-admin-box {
+    background: linear-gradient(135deg, #0084ff, #0056b3);
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0, 132, 255, 0.2);
+}
+
+.call-now-btn {
+    display: inline-block;
+    margin-top: 20px;
+    background: white;
+    color: #0084ff;
+    padding: 12px 30px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.call-now-btn:hover {
+    background: #f0f0f0;
+    transform: scale(1.05);
+}
+
+/* --- 4. O'NG TARAF: CHAT OYNASI --- */
+.chat-main-area {
+    background: white;
+    border-radius: 20px;
+    height: 650px; /* Chat balandligi */
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    overflow: hidden;
+    position: relative;
+}
+
+.chat-messages-area {
+    flex: 1;
+    padding: 25px;
+    overflow-y: auto;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- 5. CHAT XABARLARI --- */
+.chat-bubble-wrapper {
+    display: flex;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.user-side { justify-content: flex-start; }
+.admin-side { justify-content: flex-end; }
+
+.chat-bubble {
+    max-width: 75%;
+    padding: 12px 18px;
+    border-radius: 20px;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.user-msg {
+    background: #f1f3f5;
+    color: #2c3e50;
+    border-bottom-left-radius: 4px;
+}
+
+.admin-msg {
+    background: #0084ff;
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+/* Reply Box ichkarida */
+.msg-reply-box {
+    background: rgba(0, 0, 0, 0.05);
+    border-left: 3px solid #0084ff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.admin-msg .msg-reply-box {
+    background: rgba(255, 255, 255, 0.15);
+    border-left-color: #ffd700;
+}
+
+.admin-tag {
+    background: #ffd700;
+    color: black;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 8px;
+    font-weight: bold;
+}
+
+.msg-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.msg-time { opacity: 0.6; margin-right: 10px; }
+.reply-btn { background: none; border: none; cursor: pointer; opacity: 0.5; transition: 0.2s; font-size: 16px; }
+.reply-btn:hover { opacity: 1; transform: scale(1.2); }
+
+/* --- 6. REPLY PREVIEW (INPUT USTIDA) --- */
+.reply-preview-container {
+    background: #f8f9fa;
+    padding: 12px 20px;
+    border-top: 1px solid #eee;
+    border-left: 6px solid #0084ff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.reply-preview-content p { margin: 0; font-size: 13px; color: #666; }
+.close-reply { background: none; border: none; font-size: 20px; cursor: pointer; color: #999; }
+
+/* --- 7. INPUT QISMI --- */
+.chat-input-box {
+    padding: 20px;
+    background: #f9f9f9;
+    border-top: 1px solid #eee;
+    display: flex;
+    gap: 15px;
+}
+
+.chat-input-box input {
+    flex: 1;
+    padding: 14px 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 30px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.chat-input-box input:focus { border-color: #0084ff; background: white; }
+
+.send-btn {
+    background: #0084ff;
+    color: white;
+    border: none;
+    padding: 0 25px;
+    border-radius: 30px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.info-icon img{
+    width: 100%;
+}
+
+.send-btn:hover { background: #0073e6; transform: translateY(-2px); }
+
+/* --- 8. MEDIALAR (RESPONSIVE) --- */
+
+/* Planshetlar uchun (992px gacha) */
+@media (max-width: 992px) {
+    .contact-content-grid {
+        grid-template-columns: 1fr; /* Info va Chat ustma-ust tushadi */
+    }
+    
+    .contact-container {
+        max-width: 700px;
+    }
+}
+
+/* Telefonlar uchun (600px gacha) */
+@media (max-width: 600px) {
+    .contact-page-wrapper {
+        padding: 80px 0 30px;
+    }
+
+    .contact-header h1 {
+        font-size: 28px;
+    }
+
+    .chat-main-area {
+        height: 550px;
+    }
+
+    .chat-bubble {
+        max-width: 90%; /* Mobil telefonda xabarlar kengroq bo'lsin */
+    }
+
+    .chat-input-box {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .send-btn {
+        padding: 0 15px;
+    }
+}
+
+.del-btn {
+    background: none;
+    border: none;
+    color: #ff4d4d;
+    font-size: 22px;
+    cursor: pointer;
+    margin-left: 10px;
+    line-height: 1;
+    transition: 0.2s;
+}
+.del-btn:hover {
+    color: #ff0000;
+    transform: scale(1.2);
+}
+.admin-msg .del-btn {
+    color: rgba(255, 255, 255, 0.7);
+}

@@ -1,0 +1,197 @@
+/* Asosiy konteyner - Ikki chetdan joy ochish va markazlash */
+.module-container {
+    max-width: 1100px; /* Ekran kengligini cheklash */
+    margin: 20px auto; /* Tepadan 40px, ikki yon tomondan avtomatik (markazda) */
+    padding: 0 30px;   /* Ichki tomondan qo'shimcha bo'shliq */
+}
+
+/* Tana xaritasi o'ralgan qismi */
+.body-map-wrapper {
+    display: flex;
+    gap: 50px; /* Rasm va ma'lumot orasidagi masofa */
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+    align-items: center;
+    border: 1px solid #f1f5f9;
+}
+
+/* Rasm joylashgan konteyner */
+.image-container {
+    position: relative;
+    flex: 1;
+    max-width: 420px;
+    background: #f8fafc;
+    border-radius: 24px;
+    padding: 15px;
+    border: 1px solid #e2e8f0;
+}
+
+.main-body-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.08));
+}
+
+/* Interaktiv nuqtalar (Hotspots) stili */
+.hotspot {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    background: rgba(52, 152, 219, 0.4); /* Ko'k rangli shaffof */
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.hotspot:hover {
+    background: rgba(231, 76, 60, 0.8); /* Ustiga borganda qizil */
+    transform: translate(-50%, -50%) scale(1.4);
+    box-shadow: 0 0 20px rgba(231, 76, 60, 0.4);
+}
+
+/* --- TUGMALARNING ANIQ KOORDINATALARI --- */
+/* --- TUGMALARNING TO'G'IRLANGAN KOORDINATALARI --- */
+
+/* Bosh (o'zgarishsiz) */
+.head-point { 
+    top: 18%; 
+    left: 50%; 
+}
+
+/* O'pka - bir oz pastroq tushirildi (32% -> 35%) */
+.lungs-point { 
+    top: 42%; 
+    left: 44%; 
+}
+
+/* Yurak (o'zgarishsiz) */
+.heart-point { 
+    top: 44%; 
+    left: 56%; 
+}
+
+/* Jigar - pastroq tushirildi (48% -> 52%) */
+.liver-point { 
+    top: 54%; 
+    left: 45%; 
+}
+
+/* Oshqozon - pastroq tushirildi (52% -> 56%) */
+.stomach-point { 
+    top: 60%; 
+    left: 52%; 
+}
+
+/* Ichaklar - bir oz pastroq tushirildi (70% -> 73%) */
+.intestines-point { 
+    top: 70%; 
+    left: 50%; 
+}
+
+/* Pastki yozuv */
+.map-hint-text {
+    text-align: center;
+    font-size: 13px;
+    color: #94a3b8;
+    margin-top: 15px;
+    font-weight: 500;
+}
+
+/* Ma'lumot paneli (O'ng taraf) */
+.organ-info-panel {
+    flex: 1.2;
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.organ-card {
+    text-align: center;
+    padding: 20px;
+}
+
+.big-icon {
+    font-size: 80px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.organ-divider {
+    width: 60px;
+    height: 4px;
+    background: #3498db;
+    margin: 20px auto;
+    border-radius: 2px;
+}
+
+.organ-card h3 {
+    font-size: 28px;
+    color: #1e293b;
+    margin: 0;
+}
+
+.organ-card p {
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Tanlanmagan holatdagi dizayn */
+.select-prompt {
+    text-align: center;
+    color: #94a3b8;
+}
+
+.pulse-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin: 0 auto 20px;
+    border: 2px dashed #cbd5e1;
+}
+
+/* Animatsiya */
+.animate-slide {
+    animation: slideInRight 0.4s ease-out;
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Mobil qurilmalar uchun moslashuv (Responsive) */
+@media (max-width: 900px) {
+    .body-map-wrapper {
+        flex-direction: column;
+        padding: 30px;
+        gap: 30px;
+    }
+    
+    .module-container {
+        margin: 20px auto;
+    }
+
+    .image-container {
+        max-width: 320px;
+    }
+
+    .organ-info-panel {
+        min-height: auto;
+    }
+}

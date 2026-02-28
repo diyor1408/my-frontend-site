@@ -1,0 +1,161 @@
+/* -----------------------------------------------------------
+   1. ASOSIY KONTEYNER VA UMUMIY STANDARTLAR
+----------------------------------------------------------- */
+.home {
+    width: 100%;
+    padding: 0 120px; /* Yon taraflardagi asosiy bo'shliq */
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    overflow-x: hidden;
+}
+
+/* Barcha sectionlar (Hero, Hero_Two, Hero_Three va Consultation) uchun yagona standart */
+.hero, .hero_two, .hero_three, .consult-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 0; /* Sectionlar orasidagi vertikal masofa */
+    gap: 80px;       /* Matn va rasm/chat orasidagi gorizontal masofa */
+    width: 100%;
+    min-height: auto;
+}
+
+/* -----------------------------------------------------------
+   2. MATN QISMLARI (Sarlavha va Tavsiflar)
+----------------------------------------------------------- */
+.hero-content, .hero_two_content, .hero_three_content, .consult-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-content h1, .hero_two_content h1, .hero_three_content h1, .consult-info h2 {
+    font-size: 44px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #111;
+    line-height: 1.2;
+}
+
+.hero-content p, .hero_two_content p, .hero_three_content p, .consult-info p {
+    font-size: 18px;
+    color: #555;
+    max-width: 500px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* -----------------------------------------------------------
+   3. KADRLAR: RASMLAR VA CHAT OYNASI
+----------------------------------------------------------- */
+/* Kitob rasmi va Chat oynasi endi bir xil o'lchamda va tartibda turadi */
+.hero-image, .hero_two_image, .hero_three_image, .consult-chat-container {
+    flex: 1;
+    height: 420px; /* Barcha o'ng tarafdagi elementlar uchun standart balandlik */
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8f9fa;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    border: 1px solid #eee;
+}
+
+/* Rasmlar dizayni */
+.hero-image img, .hero_two_image img, .hero_three_image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Rasm cho'zilib ketishini oldini oladi */
+    padding: 15px;      /* Rasm kadrga yopishib qolmasligi uchun */
+}
+
+/* -----------------------------------------------------------
+   4. TUGMALAR (Bordoviy rang uslubida)
+----------------------------------------------------------- */
+.btn_art {
+    width: 160px;
+    height: 48px;
+    font-size: 18px;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    background-color: #800020; /* Asosiy bordoviy rang */
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn_art:hover {
+    background-color: #600018;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(128, 0, 32, 0.2);
+}
+
+/* -----------------------------------------------------------
+   5. CHAT ELEMENTLARI (Consultation uchun qo'shimcha)
+----------------------------------------------------------- */
+.chat-screen {
+    flex: 1;
+    width: 100%;
+    padding: 20px;
+    overflow-y: auto;
+    background: #fdfdfd;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.chat-input {
+    width: 100%;
+    display: flex;
+    padding: 15px;
+    gap: 10px;
+    background: #fff;
+    border-top: 1px solid #eee;
+}
+
+/* -----------------------------------------------------------
+   6. RESPONSIVE (Mobil va Planshetlar uchun moslashuv)
+----------------------------------------------------------- */
+@media (max-width: 1200px) {
+    .home { padding: 0 60px; }
+    .hero, .hero_two, .hero_three, .consult-section { gap: 40px; }
+}
+
+@media (max-width: 1024px) {
+    .home { padding: 0 30px; }
+
+    .hero, .hero_two, .hero_three, .consult-section {
+        flex-direction: column-reverse !important; /* Elementlar ustma-ust tushadi */
+        text-align: center;
+        padding: 40px 0;
+    }
+
+    /* Juft sectionlarda rasmni matndan tepaga chiqarish */
+    .hero_two { flex-direction: column !important; }
+
+    .hero_two_content, .hero_three_content{
+        display: flex;
+        align-items: center;
+    }
+
+    .hero-content p, .hero_two_content p, .hero_three_content p, .consult-info p {
+        margin: 0 auto 30px;
+    }
+
+    .hero-image, .hero_two_image, .hero_three_image, .consult-chat-container {
+        width: 100%;
+        max-width: 500px;
+        height: 350px;
+    }
+}
+
+@media (max-width: 480px) {
+    .home { padding: 0 20px; }
+    .hero-content h1, .hero_two_content h1, .hero_three_content h1, .consult-info h2 {
+        font-size: 30px;
+    }
+    .btn_art { width: 100%; }
+}

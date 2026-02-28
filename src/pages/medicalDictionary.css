@@ -1,0 +1,145 @@
+.dictionary-container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.dictionary-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.dictionary-header h1 {
+    font-size: 36px;
+    color: #1a2a6c;
+    margin-bottom: 10px;
+}
+
+.dictionary-header p {
+    color: #7f8c8d;
+    font-size: 18px;
+}
+
+/* Qidiruv qismi */
+.search-section {
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto 50px;
+}
+
+.dictionary-input {
+    width: 100%;
+    padding: 18px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    outline: none;
+    transition: 0.3s;
+}
+
+.dictionary-input:focus {
+    box-shadow: 0 15px 40px rgba(52, 152, 219, 0.15);
+}
+
+.search-icon {
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    opacity: 0.5;
+}
+
+/* Kartochkalar */
+.dictionary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.dictionary-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    position: relative;
+    transition: 0.3s;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+}
+
+.dictionary-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.category-tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    background: #e1f5fe;
+    color: #039be5;
+    padding: 4px 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.dictionary-card h3 {
+    margin: 15px 0 10px;
+    font-size: 22px;
+    color: #2c3e50;
+}
+
+.dictionary-card p {
+    color: #64748b;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+/* Bo'sh holat */
+.not-found {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 50px;
+}
+
+.category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.filter-btn {
+    padding: 8px 18px;
+    border: 2px solid #e2e8f0;
+    background: white;
+    border-radius: 25px;
+    color: #64748b;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    border-color: #3498db;
+    color: #3498db;
+}
+
+.filter-btn.active {
+    background: #3498db;
+    border-color: #3498db;
+    color: white;
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+/* Kichik ekranlar uchun */
+@media (max-width: 600px) {
+    .filter-btn {
+        padding: 6px 14px;
+        font-size: 13px;
+    }
+}
